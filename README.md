@@ -42,7 +42,8 @@ Indirizzi e nomi negli esempi sono segnaposto (`192.0.2.x`, `esempio.it`, `<domi
 skills/<nome-skill>/        SKILL.md, scripts/, references/   (fonte unica)
 copilot/<nome-agente>/      manifest e istruzioni dell'agente Copilot
 tools/build.sh              genera i pacchetti in dist/
-.github/workflows/          a ogni tag vX.Y.Z pubblica la release
+VERSION                     numero di versione: quando cambia, parte la release
+.github/workflows/          verifica la build e pubblica la release
 ```
 
 Per costruire i pacchetti in locale: `bash tools/build.sh` (servono `zip` e `bash`).

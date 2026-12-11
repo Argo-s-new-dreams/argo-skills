@@ -1,8 +1,12 @@
 name: Release
 
+# La release parte quando cambia il file VERSION sul ramo main (o a mano).
+# Per pubblicare: aggiorna VERSION e CHANGELOG.md nello stesso commit.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,11 +21,12 @@ jobs:
       - name: Pubblica la release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
         run: |
+          TAG="v$(tr -d ' \n\r' < VERSION)"
+          case "$TAG" in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "VERSION non valida: $TAG" >&2; exit 1;; esac
           NOTE="$(awk -v t="## $TAG " 'index($0,t)==1{f=1;next} /^## /{f=0} f' CHANGELOG.md)"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/*.zip --clobber
           else
-            gh release create "$TAG" dist/*.zip --title "$TAG" --notes "${NOTE:-Vedi CHANGELOG.md}"
+            gh release create "$TAG" dist/*.zip --target "$GITHUB_SHA" --title "$TAG" --notes "${NOTE:-Vedi CHANGELOG.md}"
           fi
