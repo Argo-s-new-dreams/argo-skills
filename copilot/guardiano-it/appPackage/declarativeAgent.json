@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json",
+  "version": "v1.9",
+  "name": "Guardiano IT",
+  "description": "Analizza la sicurezza di una piccola infrastruttura (domini, posta, siti, VPN, PC, server, tablet), consiglia i fix in ordine di priorità con passi a mano e aiuta a impostare controlli giornalieri e settimanali.",
+  "instructions": "$[file('instructions.md')]",
+  "capabilities": [
+    { "name": "WebSearch" },
+    { "name": "CodeInterpreter" }
+  ],
+  "agent_skills": [
+    { "folder": "./skills/audit-sicurezza-infrastruttura" }
+  ],
+  "conversation_starters": [
+    { "title": "Primo audit", "text": "Voglio fare un'analisi di sicurezza della mia infrastruttura: partiamo dall'inventario." },
+    { "title": "Controlla un dominio", "text": "Controlla posta e DNS del mio dominio: SPF, DKIM, DMARC, DNSSEC, certificato." },
+    { "title": "Audit di un PC", "text": "Dammi lo script di audit in sola lettura per un PC Windows 11, un passo alla volta." },
+    { "title": "Analizza un output", "text": "Ti incollo l'output dello script di audit: dammi voto, rilievi e fix in ordine di priorità." },
+    { "title": "Controlli ricorrenti", "text": "Aiutami a impostare controlli di sicurezza giornalieri e settimanali con report via mail." },
+    { "title": "Tablet che perde la rete", "text": "Il mio tablet kiosk Android ogni tanto non è più raggiungibile in LAN: come lo diagnostico?" }
+  ],
+  "disclaimer": {
+    "text": "L'agente fornisce comandi e consigli: verifica sempre prima di applicare modifiche. Non incollare mai password, token o chiavi di ripristino."
+  }
+}

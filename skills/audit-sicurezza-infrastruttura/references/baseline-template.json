@@ -1,0 +1,8 @@
+{
+  "creata": "<ISO 8601>",
+  "certificati": { "<dominio>": { "scadenza": "<ISO>", "emittente": "<CA>" } },
+  "dns": { "<dominio>": { "NS": [], "MX": [], "SPF": "", "DMARC": "", "DKIM": {}, "TLSRPT": "", "CAA": [], "DNSSEC": false } },
+  "cms": { "<sito>": { "versione": "", "php": "", "plugin_attivi": {}, "utenti": [] } },
+  "dispositivi": { "<nome>": { "porte": [], "regole_firewall": [], "admin": [], "chiavi_ssh": 0, "servizi_avvio": [] } },
+  "vpn": { "dispositivi": [] }
+}

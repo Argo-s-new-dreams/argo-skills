@@ -1,0 +1,17 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest   # solo runner ospitati da GitHub, mai self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Costruisce i pacchetti (verifica)
+        run: bash tools/build.sh

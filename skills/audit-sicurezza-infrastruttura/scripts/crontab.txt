@@ -1,0 +1,10 @@
+# Controlli di sicurezza - imposta il fuso orario del server (es. sudo timedatectl set-timezone Europe/Rome)
+# Orari "storti" (non allo scoccare dell'ora) per non coincidere con i picchi dei servizi.
+RCPT=tuo.indirizzo@esempio.it
+MAIL_TOOL=outlook_send_mail
+MCP_TOOLS="mcp__claude_ai_Microsoft_365 mcp__wordpress-com"
+# WIN_HOST=utente@100.x.y.z
+47 6 * * 0,2-6  $HOME/security-checks/run-check.sh giornaliero >>$HOME/security-checks/logs/cron.log 2>&1
+37 7 * * 1      $HOME/security-checks/run-check.sh settimanale >>$HOME/security-checks/logs/cron.log 2>&1
+# Dispositivo IoT/kiosk solo LAN (sostituisci nome e IP): ping ogni 5 minuti
+# */5 * * * *  ping -c 2 -W 3 192.0.2.50 >/dev/null 2>&1 && r=OK || r=KO; echo "$(date +"\%F \%H:\%M") $r" >>$HOME/security-checks/dispositivi/pannello-ping.log

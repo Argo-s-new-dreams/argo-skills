@@ -1,0 +1,11 @@
+dist/
+.DS_Store
+# dati reali: mai in repo
+runbook.md
+baseline.json
+storico.md
+reports/
+logs/
+dispositivi/
+*.log
+.env
